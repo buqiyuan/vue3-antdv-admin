@@ -3,7 +3,14 @@ import { defineStore } from 'pinia';
 import { useLockscreenStore } from './lockscreen';
 import type { RouteRecordRaw } from 'vue-router';
 import { store } from '@/store';
-import { accessToken, currentUserId, onUnauthorized, registerPermsRefresher } from '@/store/runtime';
+import {
+  accessToken,
+  currentUserId,
+  onUnauthorized,
+  refreshToken,
+  registerPermsRefresher,
+  registerTokenPairWriter,
+} from '@/store/runtime';
 import Api from '@/api/';
 import { resetRouter } from '@/router/reset';
 import { generateDynamicRoutes } from '@/router/helper/routeHelper';
@@ -29,9 +36,10 @@ export const useUserStore = defineStore(
         .sort((a, b) => ~~Number(a.meta?.orderNo) - ~~Number(b.meta?.orderNo));
     };
 
-    /** 清空登录态(token、userInfo...) */
+    /** 清空登录态(token、refreshToken、userInfo...) */
     const clearLoginStatus = () => {
       token.value = '';
+      refreshToken.value = '';
       currentUserId.value = undefined;
       perms.value = [];
       menus.value = [];
@@ -41,15 +49,19 @@ export const useUserStore = defineStore(
         localStorage.clear();
       });
     };
-    /** 登录成功保存token */
-    const setToken = (_token: string) => {
-      token.value = _token;
+    /**
+     * 保存一对新令牌。
+     * 登录和刷新都走这里，保证访问令牌与刷新令牌一起持久化。
+     */
+    const applyTokenPair = (access: string, nextRefreshToken: string) => {
+      token.value = access;
+      refreshToken.value = nextRefreshToken;
     };
     /** 登录 */
     const login = async (params: API.LoginDto) => {
       try {
         const data = await Api.auth.authLogin(params);
-        setToken(data.token);
+        applyTokenPair(data.token, data.refreshToken);
         await afterLogin();
         lockscreenStore.setLock(false);
         lockscreenStore.saveLoginPwd(params.password);
@@ -93,6 +105,7 @@ export const useUserStore = defineStore(
 
     return {
       token,
+      refreshToken,
       perms,
       menus,
       userInfo,
@@ -101,11 +114,12 @@ export const useUserStore = defineStore(
       logout,
       clearLoginStatus,
       fetchPermsAndMenus,
+      applyTokenPair,
     };
   },
   {
     persist: {
-      pick: ['token'],
+      pick: ['token', 'refreshToken'],
     },
   },
 );
@@ -116,7 +130,14 @@ export function useUserStoreWithOut() {
 }
 
 onUnauthorized(() => {
+  void import('./sse').then(({ useSSEStore }) => {
+    useSSEStore(store).closeEventSource();
+  });
   useUserStore(store).clearLoginStatus();
+});
+
+registerTokenPairWriter((access, nextRefreshToken) => {
+  useUserStore(store).applyTokenPair(access, nextRefreshToken);
 });
 
 registerPermsRefresher(() => {

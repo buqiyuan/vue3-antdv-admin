@@ -6,6 +6,10 @@ export enum ResultEnum {
   ERROR = -1,
   TIMEOUT = 10042,
   TYPE = 'success',
+  /** 访问令牌失效。HTTP 状态仍可能是 200，需要刷新或退出登录。 */
+  INVALID_LOGIN = 1101,
+  /** 账号已在其他地方登录。不刷新令牌，交给用户确认是否重新登录。 */
+  LOGGED_IN_ELSEWHERE = 1105,
 }
 
 /**
