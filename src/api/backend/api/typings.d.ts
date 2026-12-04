@@ -377,8 +377,10 @@ declare namespace API {
   };
 
   type LoginToken = {
-    /** JWT身份Token */
+    /** JWT 访问令牌。请求头使用 Authorization: Bearer <token> */
     token: string;
+    /** 刷新令牌。访问令牌过期后提交到 POST /auth/refresh。成功后旧刷新令牌立即失效 */
+    refreshToken: string;
   };
 
   type LogLoginLogPageParams = {
@@ -716,6 +718,11 @@ declare namespace API {
     oldPassword: string;
     /** 新密码 */
     newPassword: string;
+  };
+
+  type RefreshTokenDto = {
+    /** 登录接口返回的 refreshToken。访问令牌过期后只提交这一项即可，不需要再带 Authorization */
+    refreshToken: string;
   };
 
   type RefreshTokenEntity = {

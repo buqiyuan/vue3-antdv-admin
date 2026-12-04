@@ -36,6 +36,12 @@ export const useSSEStore = defineStore('sse', () => {
     }
   });
 
+  // 轮换后查询串里的旧访问令牌会失效，用新令牌重连，避免一直停在断开状态。
+  watch(accessToken, (token, previous) => {
+    if (!token || !previous || token === previous || !currentUserId.value) return;
+    void initServerMsgListener();
+  });
+
   const closeEventSource = () => {
     serverConnected.value = false;
     eventSource?.close();
