@@ -7,7 +7,7 @@
 
 import { request, type RequestOptions } from '@/utils/request';
 
-/** 查询验证码日志列表 GET /api/system/log/captcha/list */
+/** 查询验证码日志列表 GET /system/log/captcha/list */
 export async function logCaptchaList(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.LogCaptchaListParams,
@@ -22,7 +22,7 @@ export async function logCaptchaList(
       totalPages?: number;
       currentPage?: number;
     };
-  }>('/api/system/log/captcha/list', {
+  }>(`/api/system/log/captcha/list`, {
     method: 'GET',
     params: {
       ...params,
@@ -31,7 +31,7 @@ export async function logCaptchaList(
   });
 }
 
-/** 查询登录日志列表 GET /api/system/log/login/list */
+/** 查询登录日志列表 GET /system/log/login/list */
 export async function logLoginLogPage(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.LogLoginLogPageParams,
@@ -46,7 +46,7 @@ export async function logLoginLogPage(
       totalPages?: number;
       currentPage?: number;
     };
-  }>('/api/system/log/login/list', {
+  }>(`/api/system/log/login/list`, {
     method: 'GET',
     params: {
       ...params,
@@ -55,7 +55,7 @@ export async function logLoginLogPage(
   });
 }
 
-/** 查询任务日志列表 GET /api/system/log/task/list */
+/** 查询任务日志列表 GET /system/log/task/list */
 export async function logTaskList(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.LogTaskListParams,
@@ -70,7 +70,7 @@ export async function logTaskList(
       totalPages?: number;
       currentPage?: number;
     };
-  }>('/api/system/log/task/list', {
+  }>(`/api/system/log/task/list`, {
     method: 'GET',
     params: {
       ...params,

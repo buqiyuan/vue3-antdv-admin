@@ -7,13 +7,13 @@
 
 import { request, type RequestOptions } from '@/utils/request';
 
-/** 获取所有菜单列表 GET /api/system/menus */
+/** 获取所有菜单列表 GET /system/menus */
 export async function menuList(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.MenuListParams,
   options?: RequestOptions,
 ) {
-  return request<API.MenuItemInfo[]>('/api/system/menus', {
+  return request<API.MenuItemInfo[]>(`/api/system/menus`, {
     method: 'GET',
     params: {
       ...params,
@@ -22,9 +22,9 @@ export async function menuList(
   });
 }
 
-/** 新增菜单或权限 POST /api/system/menus */
+/** 新增菜单或权限 POST /system/menus */
 export async function menuCreate(body: API.MenuDto, options?: RequestOptions) {
-  return request<any>('/api/system/menus', {
+  return request<any>(`/api/system/menus`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -34,7 +34,7 @@ export async function menuCreate(body: API.MenuDto, options?: RequestOptions) {
   });
 }
 
-/** 获取菜单或权限信息 GET /api/system/menus/${param0} */
+/** 获取菜单或权限信息 GET /system/menus/${param0} */
 export async function menuInfo(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.MenuInfoParams,
@@ -48,7 +48,7 @@ export async function menuInfo(
   });
 }
 
-/** 更新菜单或权限 PUT /api/system/menus/${param0} */
+/** 更新菜单或权限 PUT /system/menus/${param0} */
 export async function menuUpdate(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.MenuUpdateParams,
@@ -67,7 +67,7 @@ export async function menuUpdate(
   });
 }
 
-/** 删除菜单或权限 DELETE /api/system/menus/${param0} */
+/** 删除菜单或权限 DELETE /system/menus/${param0} */
 export async function menuDelete(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.MenuDeleteParams,
@@ -81,9 +81,9 @@ export async function menuDelete(
   });
 }
 
-/** 获取后端定义的所有权限集 GET /api/system/menus/permissions */
+/** 获取后端定义的所有权限集 GET /system/menus/permissions */
 export async function menuGetPermissions(options?: RequestOptions) {
-  return request<string[]>('/api/system/menus/permissions', {
+  return request<string[]>(`/api/system/menus/permissions`, {
     method: 'GET',
     ...(options || {}),
   });

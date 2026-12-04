@@ -24,11 +24,11 @@ declare namespace API {
   };
 
   type AccountMenus = {
-    meta: MenuMeta;
     id: number;
     path: string;
     name: string;
     component: string;
+    meta: MenuMeta;
   };
 
   type AccountUpdateDto = {
@@ -49,7 +49,7 @@ declare namespace API {
   type CaptchaCaptchaByImgParams = {
     /** 验证码宽度 */
     width?: number;
-    /** 验证码宽度 */
+    /** 验证码高度 */
     height?: number;
   };
 
@@ -61,7 +61,7 @@ declare namespace API {
     /** 验证码 */
     code: string;
     /** 验证码提供方 */
-    provider: Record<string, any>;
+    provider: 'email' | 'sms';
     id: number;
     createdAt: string;
     updatedAt: string;
@@ -158,20 +158,20 @@ declare namespace API {
     /** 更新者 */
     updater?: string;
     /** 字典项键名 */
-    label?: string;
+    label: string;
     /** 字典项值 */
-    value?: string;
+    value: string;
     /** 状态 */
     status?: number;
     /** 备注 */
     remark?: string;
-    /** 字典类型 ID */
-    typeId: number;
     id?: number;
     createdAt?: string;
     updatedAt?: string;
     type?: DictTypeEntity;
     orderNo?: number;
+    /** 字典类型 ID */
+    typeId: number;
   };
 
   type DictItemEntity = {
@@ -226,9 +226,9 @@ declare namespace API {
     /** 更新者 */
     updater?: string;
     /** 字典类型名称 */
-    name?: string;
+    name: string;
     /** 字典类型code */
-    code?: string;
+    code: string;
     /** 状态 */
     status?: number;
     /** 备注 */
@@ -432,7 +432,12 @@ declare namespace API {
   };
 
   type MenuDto = {
-    /** 菜单类型 */
+    /** 
+菜单类型:
+- 0: 目录
+- 1: 菜单
+- 2: 权限
+     */
     type: 0 | 1 | 2;
     /** 父级菜单 */
     parentId: number;
@@ -493,7 +498,12 @@ declare namespace API {
   };
 
   type MenuListParams = {
-    /** 菜单类型 */
+    /** 
+菜单类型:
+- 0: 目录
+- 1: 菜单
+- 2: 权限
+     */
     type?: 0 | 1 | 2;
     /** 父级菜单 */
     parentId?: number;
@@ -528,7 +538,6 @@ declare namespace API {
     creator?: string;
     /** 更新者 */
     updater?: string;
-    title: string;
     permission?: string;
     type?: number;
     icon?: string;
@@ -540,10 +549,16 @@ declare namespace API {
     show?: number;
     activeMenu?: string;
     status?: number;
+    title: string;
   };
 
   type MenuUpdateDto = {
-    /** 菜单类型 */
+    /** 
+菜单类型:
+- 0: 目录
+- 1: 菜单
+- 2: 权限
+     */
     type?: 0 | 1 | 2;
     /** 父级菜单 */
     parentId?: number;
@@ -1003,11 +1018,11 @@ declare namespace API {
     startTime: string;
     /** 结束时间 */
     endTime: string;
-    /** 间隔时间 */
+    /** 限制执行次数，0 或负数不限制 */
     limit: number;
     /** cron表达式 */
     cron: string;
-    /** 执行次数 */
+    /** 执行间隔，毫秒 */
     every: number;
     /** 任务参数 */
     data: string;
@@ -1108,6 +1123,22 @@ declare namespace API {
     id: number;
   };
 
+  type TerminusHealthCheckResult = {
+    status: 'error' | 'ok' | 'degraded' | 'shutting_down';
+    info?: Record<string, any>;
+    error?: Record<string, any>;
+    details: Record<string, any>;
+  };
+
+  type TerminusHealthIndicatorResult = {
+    /** The status of this health indicator */
+    status: 'up' | 'degraded' | 'down';
+    /** Time the health indicator took to respond, in ms */
+    responseTime?: number;
+    /** Whether this result was served from the cache */
+    cachedResponse?: boolean;
+  };
+
   type TodoDeleteParams = {
     id: number;
   };
@@ -1194,6 +1225,7 @@ declare namespace API {
   type UserEntity = {
     username: string;
     password: string;
+    /** 仅旧版 md5 密码使用，升级为 scrypt 后置空（盐值已包含在 password 中） */
     psalt: string;
     nickname: string;
     avatar: string;

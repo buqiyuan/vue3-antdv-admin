@@ -7,13 +7,13 @@
 
 import { request, type RequestOptions } from '@/utils/request';
 
-/** 获取Todo列表 GET /api/todos */
+/** 获取Todo列表 GET /todos */
 export async function todoList(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.TodoListParams,
   options?: RequestOptions,
 ) {
-  return request<API.TodoEntity[]>('/api/todos', {
+  return request<API.TodoEntity[]>(`/api/todos`, {
     method: 'GET',
     params: {
       ...params,
@@ -22,9 +22,9 @@ export async function todoList(
   });
 }
 
-/** 创建Todo POST /api/todos */
+/** 创建Todo POST /todos */
 export async function todoCreate(body: API.TodoDto, options?: RequestOptions) {
-  return request<any>('/api/todos', {
+  return request<any>(`/api/todos`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -34,7 +34,7 @@ export async function todoCreate(body: API.TodoDto, options?: RequestOptions) {
   });
 }
 
-/** 获取Todo详情 GET /api/todos/${param0} */
+/** 获取Todo详情 GET /todos/${param0} */
 export async function todoInfo(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.TodoInfoParams,
@@ -48,7 +48,7 @@ export async function todoInfo(
   });
 }
 
-/** 更新Todo PUT /api/todos/${param0} */
+/** 更新Todo PUT /todos/${param0} */
 export async function todoUpdate(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.TodoUpdateParams,
@@ -67,7 +67,7 @@ export async function todoUpdate(
   });
 }
 
-/** 删除Todo DELETE /api/todos/${param0} */
+/** 删除Todo DELETE /todos/${param0} */
 export async function todoDelete(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.TodoDeleteParams,

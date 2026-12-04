@@ -7,7 +7,7 @@
 
 import { request, type RequestOptions } from '@/utils/request';
 
-/** 上传 POST /api/tools/upload */
+/** 上传 POST /tools/upload */
 export async function uploadUpload(body: API.FileUploadDto, file?: File, options?: RequestOptions) {
   const formData = new FormData();
 
@@ -23,7 +23,7 @@ export async function uploadUpload(body: API.FileUploadDto, file?: File, options
         if (item instanceof Array) {
           item.forEach((f) => formData.append(ele, f || ''));
         } else {
-          formData.append(ele, JSON.stringify(item));
+          formData.append(ele, new Blob([JSON.stringify(item)], { type: 'application/json' }));
         }
       } else {
         formData.append(ele, item);
@@ -31,7 +31,7 @@ export async function uploadUpload(body: API.FileUploadDto, file?: File, options
     }
   });
 
-  return request<any>('/api/tools/upload', {
+  return request<any>(`/api/tools/upload`, {
     method: 'POST',
     data: formData,
     requestType: 'form',
