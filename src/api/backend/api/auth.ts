@@ -7,9 +7,9 @@
 
 import { request, type RequestOptions } from '@/utils/request';
 
-/** 登录 POST /api/auth/login */
+/** 登录 POST /auth/login */
 export async function authLogin(body: API.LoginDto, options?: RequestOptions) {
-  return request<API.LoginToken>('/api/auth/login', {
+  return request<API.LoginToken>(`/api/auth/login`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -19,9 +19,9 @@ export async function authLogin(body: API.LoginDto, options?: RequestOptions) {
   });
 }
 
-/** 注册 POST /api/auth/register */
+/** 注册 POST /auth/register */
 export async function authRegister(body: API.RegisterDto, options?: RequestOptions) {
-  return request<any>('/api/auth/register', {
+  return request<any>(`/api/auth/register`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

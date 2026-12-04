@@ -7,7 +7,7 @@
 
 import { request, type RequestOptions } from '@/utils/request';
 
-/** 服务端推送消息 GET /api/sse/${param0} */
+/** 服务端推送消息 GET /sse/${param0} */
 export async function sseSse(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.SseSseParams,

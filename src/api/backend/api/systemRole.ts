@@ -7,7 +7,7 @@
 
 import { request, type RequestOptions } from '@/utils/request';
 
-/** 获取角色列表 GET /api/system/roles */
+/** 获取角色列表 GET /system/roles */
 export async function roleList(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.RoleListParams,
@@ -22,7 +22,7 @@ export async function roleList(
       totalPages?: number;
       currentPage?: number;
     };
-  }>('/api/system/roles', {
+  }>(`/api/system/roles`, {
     method: 'GET',
     params: {
       ...params,
@@ -31,9 +31,9 @@ export async function roleList(
   });
 }
 
-/** 新增角色 POST /api/system/roles */
+/** 新增角色 POST /system/roles */
 export async function roleCreate(body: API.RoleDto, options?: RequestOptions) {
-  return request<any>('/api/system/roles', {
+  return request<any>(`/api/system/roles`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -43,7 +43,7 @@ export async function roleCreate(body: API.RoleDto, options?: RequestOptions) {
   });
 }
 
-/** 获取角色信息 GET /api/system/roles/${param0} */
+/** 获取角色信息 GET /system/roles/${param0} */
 export async function roleInfo(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.RoleInfoParams,
@@ -57,7 +57,7 @@ export async function roleInfo(
   });
 }
 
-/** 更新角色 PUT /api/system/roles/${param0} */
+/** 更新角色 PUT /system/roles/${param0} */
 export async function roleUpdate(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.RoleUpdateParams,
@@ -76,7 +76,7 @@ export async function roleUpdate(
   });
 }
 
-/** 删除角色 DELETE /api/system/roles/${param0} */
+/** 删除角色 DELETE /system/roles/${param0} */
 export async function roleDelete(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.RoleDeleteParams,

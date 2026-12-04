@@ -5,7 +5,10 @@ const re = /controller[-_ .](\w)/gi;
 
 // swagger-typescript-api
 generateService({
-  schemaPath: 'http://127.0.0.1:7001/api-docs-json',
+  // Nest 12 Swagger 的 JSON 在 /api-docs/json；文档忽略全局前缀，路径相对 servers[].url 的 /api。
+  // 生成器不读取 servers，需补回 /api，才能配合 VITE_BASE_API_URL 与开发代理去掉一层 /api。
+  schemaPath: 'http://127.0.0.1:7001/api-docs/json',
+  apiPrefix: "'/api'",
   serversPath: './src/api/backend',
   requestOptionsType: 'RequestOptions',
   // 自定义网络请求函数路径
