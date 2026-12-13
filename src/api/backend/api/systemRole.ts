@@ -14,7 +14,7 @@ export async function roleList(
   options?: RequestOptions,
 ) {
   return request<{
-    items?: API.RoleEntity[];
+    items?: API.RoleItem[];
     meta?: {
       itemCount?: number;
       totalItems?: number;

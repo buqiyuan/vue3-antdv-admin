@@ -7,10 +7,10 @@
 
 import { request, type RequestOptions } from '@/utils/request';
 
-/** 账户登出 GET /account/logout */
+/** 账户登出 POST /account/logout */
 export async function accountLogout(options?: RequestOptions) {
   return request<any>(`/api/account/logout`, {
-    method: 'GET',
+    method: 'POST',
     ...(options || {}),
   });
 }
@@ -23,10 +23,10 @@ export async function accountMenu(options?: RequestOptions) {
   });
 }
 
-/** 更改账户密码 POST /account/password */
+/** 更改账户密码 PUT /account/password */
 export async function accountPassword(body: API.PasswordUpdateDto, options?: RequestOptions) {
   return request<any>(`/api/account/password`, {
-    method: 'POST',
+    method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -51,9 +51,9 @@ export async function accountProfile(options?: RequestOptions) {
   });
 }
 
-/** 更改账户资料 PUT /account/update */
+/** 更改账户资料 PUT /account/profile */
 export async function accountUpdate(body: API.AccountUpdateDto, options?: RequestOptions) {
-  return request<any>(`/api/account/update`, {
+  return request<any>(`/api/account/profile`, {
     method: 'PUT',
     headers: {
       'Content-Type': 'application/json',

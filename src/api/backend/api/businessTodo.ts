@@ -13,7 +13,7 @@ export async function todoList(
   params: API.TodoListParams,
   options?: RequestOptions,
 ) {
-  return request<API.TodoEntity[]>(`/api/todos`, {
+  return request<API.TodoInfo[]>(`/api/todos`, {
     method: 'GET',
     params: {
       ...params,
@@ -41,7 +41,7 @@ export async function todoInfo(
   options?: RequestOptions,
 ) {
   const { id: param0, ...queryParams } = params;
-  return request<API.TodoEntity>(`/api/todos/${param0}`, {
+  return request<API.TodoInfo>(`/api/todos/${param0}`, {
     method: 'GET',
     params: { ...queryParams },
     ...(options || {}),

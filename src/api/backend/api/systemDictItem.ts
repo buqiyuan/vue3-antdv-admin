@@ -14,7 +14,7 @@ export async function dictItemList(
   options?: RequestOptions,
 ) {
   return request<{
-    items?: API.DictItemEntity[];
+    items?: API.DictItemInfo[];
     meta?: {
       itemCount?: number;
       totalItems?: number;
@@ -50,14 +50,14 @@ export async function dictItemInfo(
   options?: RequestOptions,
 ) {
   const { id: param0, ...queryParams } = params;
-  return request<API.DictItemEntity>(`/api/system/dict-item/${param0}`, {
+  return request<API.DictItemInfo>(`/api/system/dict-item/${param0}`, {
     method: 'GET',
     params: { ...queryParams },
     ...(options || {}),
   });
 }
 
-/** 更新字典项 POST /system/dict-item/${param0} */
+/** 更新字典项 PUT /system/dict-item/${param0} */
 export async function dictItemUpdate(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.DictItemUpdateParams,
@@ -66,7 +66,7 @@ export async function dictItemUpdate(
 ) {
   const { id: param0, ...queryParams } = params;
   return request<any>(`/api/system/dict-item/${param0}`, {
-    method: 'POST',
+    method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
     },

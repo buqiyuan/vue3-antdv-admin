@@ -14,7 +14,7 @@ export async function userList(
   options?: RequestOptions,
 ) {
   return request<{
-    items?: API.UserEntity[];
+    items?: API.UserInfo[];
     meta?: {
       itemCount?: number;
       totalItems?: number;
@@ -50,7 +50,7 @@ export async function userRead(
   options?: RequestOptions,
 ) {
   const { id: param0, ...queryParams } = params;
-  return request<API.UserEntity>(`/api/system/users/${param0}`, {
+  return request<API.UserInfo>(`/api/system/users/${param0}`, {
     method: 'GET',
     params: { ...queryParams },
     ...(options || {}),
@@ -90,7 +90,7 @@ export async function userDelete(
   });
 }
 
-/** 更改用户密码 POST /system/users/${param0}/password */
+/** 更改用户密码 PUT /system/users/${param0}/password */
 export async function userPassword(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.UserPasswordParams,
@@ -99,7 +99,7 @@ export async function userPassword(
 ) {
   const { id: param0, ...queryParams } = params;
   return request<any>(`/api/system/users/${param0}/password`, {
-    method: 'POST',
+    method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
     },

@@ -7,7 +7,7 @@
 
 import { request, type RequestOptions } from '@/utils/request';
 
-/** 获取网盘空间数据统计 GET /netdisk/overview/desc */
+/** 获取网盘空间数据统计（仅七牛驱动支持） GET /netdisk/overview/desc */
 export async function netDiskOverviewSpace(options?: RequestOptions) {
   return request<API.OverviewSpaceInfo>(`/api/netdisk/overview/desc`, {
     method: 'GET',

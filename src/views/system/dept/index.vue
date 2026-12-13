@@ -68,7 +68,7 @@
     });
     formRef?.setFieldsValue({
       ...record,
-      parentId: record.parent?.id,
+      parentId: record.parentId ?? undefined,
     });
   };
   const delRowConfirm = async (record: TableListItem) => {

@@ -112,6 +112,21 @@ export async function netDiskManageMkdir(body: API.MKDirDto, options?: RequestOp
   });
 }
 
+/** 获取图片预览链接（支持图片处理的驱动返回缩略图） GET /netdisk/manage/preview */
+export async function netDiskManagePreview(
+  // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
+  params: API.NetDiskManagePreviewParams,
+  options?: RequestOptions,
+) {
+  return request<string>(`/api/netdisk/manage/preview`, {
+    method: 'GET',
+    params: {
+      ...params,
+    },
+    ...(options || {}),
+  });
+}
+
 /** 重命名文件或文件夹 POST /netdisk/manage/rename */
 export async function netDiskManageRename(body: API.RenameDto, options?: RequestOptions) {
   return request<any>(`/api/netdisk/manage/rename`, {
@@ -124,10 +139,17 @@ export async function netDiskManageRename(body: API.RenameDto, options?: Request
   });
 }
 
-/** 获取上传Token，无Token前端无法上传 GET /netdisk/manage/token */
-export async function netDiskManageToken(options?: RequestOptions) {
-  return request<API.UploadToken>(`/api/netdisk/manage/token`, {
-    method: 'GET',
+/** 获取单个文件的直传凭证，前端凭此直接上传到对象存储 POST /netdisk/manage/upload-ticket */
+export async function netDiskManageUploadTicket(
+  body: API.UploadTicketDto,
+  options?: RequestOptions,
+) {
+  return request<API.UploadTicketInfo>(`/api/netdisk/manage/upload-ticket`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    data: body,
     ...(options || {}),
   });
 }

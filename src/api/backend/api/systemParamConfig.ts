@@ -14,7 +14,7 @@ export async function paramConfigList(
   options?: RequestOptions,
 ) {
   return request<{
-    items?: API.ParamConfigEntity[];
+    items?: API.ParamConfigInfo[];
     meta?: {
       itemCount?: number;
       totalItems?: number;
@@ -50,14 +50,14 @@ export async function paramConfigInfo(
   options?: RequestOptions,
 ) {
   const { id: param0, ...queryParams } = params;
-  return request<API.ParamConfigEntity>(`/api/system/param-config/${param0}`, {
+  return request<API.ParamConfigInfo>(`/api/system/param-config/${param0}`, {
     method: 'GET',
     params: { ...queryParams },
     ...(options || {}),
   });
 }
 
-/** 更新参数配置 POST /system/param-config/${param0} */
+/** 更新参数配置 PUT /system/param-config/${param0} */
 export async function paramConfigUpdate(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.ParamConfigUpdateParams,
@@ -66,7 +66,7 @@ export async function paramConfigUpdate(
 ) {
   const { id: param0, ...queryParams } = params;
   return request<any>(`/api/system/param-config/${param0}`, {
-    method: 'POST',
+    method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
     },

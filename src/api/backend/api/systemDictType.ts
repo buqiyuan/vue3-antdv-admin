@@ -14,7 +14,7 @@ export async function dictTypeList(
   options?: RequestOptions,
 ) {
   return request<{
-    items?: API.DictTypeEntity[];
+    items?: API.DictTypeInfo[];
     meta?: {
       itemCount?: number;
       totalItems?: number;
@@ -50,14 +50,14 @@ export async function dictTypeInfo(
   options?: RequestOptions,
 ) {
   const { id: param0, ...queryParams } = params;
-  return request<API.DictTypeEntity>(`/api/system/dict-type/${param0}`, {
+  return request<API.DictTypeInfo>(`/api/system/dict-type/${param0}`, {
     method: 'GET',
     params: { ...queryParams },
     ...(options || {}),
   });
 }
 
-/** 更新字典类型 POST /system/dict-type/${param0} */
+/** 更新字典类型 PUT /system/dict-type/${param0} */
 export async function dictTypeUpdate(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.DictTypeUpdateParams,
@@ -66,7 +66,7 @@ export async function dictTypeUpdate(
 ) {
   const { id: param0, ...queryParams } = params;
   return request<any>(`/api/system/dict-type/${param0}`, {
-    method: 'POST',
+    method: 'PUT',
     headers: {
       'Content-Type': 'application/json',
     },
@@ -92,7 +92,7 @@ export async function dictTypeDelete(
 
 /** 一次性获取所有的字典类型(不分页) GET /system/dict-type/select-options */
 export async function dictTypeGetAll(options?: RequestOptions) {
-  return request<API.DictTypeEntity[]>(`/api/system/dict-type/select-options`, {
+  return request<API.DictTypeInfo[]>(`/api/system/dict-type/select-options`, {
     method: 'GET',
     ...(options || {}),
   });

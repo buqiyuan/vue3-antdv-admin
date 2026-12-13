@@ -41,7 +41,7 @@ export async function menuInfo(
   options?: RequestOptions,
 ) {
   const { id: param0, ...queryParams } = params;
-  return request<any>(`/api/system/menus/${param0}`, {
+  return request<API.MenuInfo>(`/api/system/menus/${param0}`, {
     method: 'GET',
     params: { ...queryParams },
     ...(options || {}),

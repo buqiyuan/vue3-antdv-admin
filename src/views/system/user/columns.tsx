@@ -3,7 +3,7 @@ import type { TableColumn } from '@/components/core/dynamic-table';
 import { formatToDateTime } from '@/utils/dateUtil';
 import { baseApiUrl } from '@/utils/request';
 
-export type TableListItem = API.UserEntity;
+export type TableListItem = API.UserInfo;
 export type TableColumnItem = TableColumn<TableListItem>;
 
 export const getAvatarUrl = (path: string) => {

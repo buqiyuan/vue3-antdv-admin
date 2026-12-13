@@ -5,7 +5,7 @@
         <template v-if="detailInfo.mimeType?.startsWith('image/')">
           <Image
             class="w-full h-[210px]"
-            :src="imageView2Handle"
+            :src="thumbnailSrc || previewSrc"
             :preview="{
               src: previewSrc,
             }"
@@ -51,7 +51,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, computed, nextTick } from 'vue';
+  import { ref, nextTick } from 'vue';
   import { Drawer, message, Spin, Image, Input, Descriptions, Space } from 'ant-design-vue';
   import { formatSizeUnits } from '@/utils';
   import { Api } from '@/api/';
@@ -67,7 +67,6 @@
     ['name', '文件名'],
     ['mimeType', '文件类型'],
     ['hash', '文件Hash'],
-    ['md5', '文件MD5'],
     ['fsize', '文件大小'],
     ['putTime', '上传时间'],
     ['uploader', '上传人员'],
@@ -78,15 +77,14 @@
   const fileName = ref('');
   const filePath = ref('');
 
-  const detailInfo = ref<Partial<API.SFileInfo & { name: string; fsize: string }>>({});
+  type DetailKey = typeof detailInfoMap extends Map<infer K, unknown> ? K : never;
+  /** 详情里的值都已格式化成展示用的字符串 */
+  const detailInfo = ref<Partial<Record<DetailKey, string>>>({});
   const previewSrc = ref('');
+  // 缩略图由后端按存储驱动生成（七牛走图片处理，S3 返回原图），前端不拼接驱动相关的参数
+  const thumbnailSrc = ref('');
   const mark = ref('');
   const updateMarkLoading = ref(false);
-
-  // 使用七牛图片处理，减少预览耗费流量
-  const imageView2Handle = computed(() => {
-    return `${previewSrc.value}?imageView2/2/w/500/h/210`;
-  });
 
   const open = async (name, path) => {
     visible.value = true;
@@ -103,17 +101,23 @@
       mark.value = data.mark;
       Array.from(detailInfoMap.keys()).forEach((key) => {
         if (key === 'fsize') {
-          detailInfo.value.fsize = formatSizeUnits(data[key]);
-        } else {
-          detailInfo.value[key] = data[key];
+          detailInfo.value.fsize = formatSizeUnits(data.fsize);
+        } else if (key !== 'name') {
+          detailInfo.value[key] = String(data[key] ?? '');
         }
       });
       detailInfo.value.putTime = formatToDateTime(data.putTime);
       detailInfo.value.name = name;
       if (hasPermission('netdisk:manage:download')) {
         // 可预览
-        const url = await Api.netDiskManage.netDiskManageDownload(fileInfo);
+        const [url, thumbnail] = await Promise.all([
+          Api.netDiskManage.netDiskManageDownload(fileInfo),
+          data.mimeType?.startsWith('image/')
+            ? Api.netDiskManage.netDiskManagePreview(fileInfo)
+            : Promise.resolve(''),
+        ]);
         previewSrc.value = url;
+        thumbnailSrc.value = thumbnail;
       }
     } catch {
       handleClose();
@@ -138,6 +142,7 @@
     fileName.value = '';
     filePath.value = '';
     previewSrc.value = '';
+    thumbnailSrc.value = '';
     mark.value = '';
     detailInfo.value = {};
     visible.value = false;
