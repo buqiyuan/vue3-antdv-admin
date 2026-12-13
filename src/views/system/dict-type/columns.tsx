@@ -6,7 +6,7 @@ import type { FunctionalComponent } from 'vue';
 import { formatToDateTime } from '@/utils/dateUtil';
 import router from '@/router';
 
-export type TableListItem = API.DictTypeEntity;
+export type TableListItem = API.DictTypeInfo;
 export type TableColumnItem = TableColumn<TableListItem>;
 
 export const dictItemRouteName = '/system/dict-item/:id';

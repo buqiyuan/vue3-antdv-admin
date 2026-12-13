@@ -22,7 +22,7 @@ export const useUserStore = defineStore(
     const token = accessToken;
     const perms = ref<string[]>([]);
     const menus = ref<RouteRecordRaw[]>([]);
-    const userInfo = ref<Partial<API.UserEntity>>({});
+    const userInfo = ref<Partial<API.AccountInfo>>({});
 
     const sortMenus = (menus: RouteRecordRaw[] = []) => {
       return menus

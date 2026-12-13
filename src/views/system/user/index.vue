@@ -119,7 +119,7 @@
       const { roles, dept } = await Api.systemUser.userRead({ id: record.id });
       formRef?.setFieldsValue({
         ...record,
-        deptId: dept.id,
+        deptId: dept?.id,
         roleIds: roles.map((item) => item.id),
       });
 

@@ -13,7 +13,7 @@ export async function deptList(
   params: API.DeptListParams,
   options?: RequestOptions,
 ) {
-  return request<API.DeptEntity[]>(`/api/system/depts`, {
+  return request<API.DeptInfo[]>(`/api/system/depts`, {
     method: 'GET',
     params: {
       ...params,
@@ -41,7 +41,7 @@ export async function deptInfo(
   options?: RequestOptions,
 ) {
   const { id: param0, ...queryParams } = params;
-  return request<API.DeptEntity>(`/api/system/depts/${param0}`, {
+  return request<API.DeptInfo>(`/api/system/depts/${param0}`, {
     method: 'GET',
     params: { ...queryParams },
     ...(options || {}),

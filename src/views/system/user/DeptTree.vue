@@ -9,7 +9,7 @@
   });
   const emit = defineEmits(['select', 'init']);
   const searchValue = ref('');
-  const originDeptTree = ref<API.DeptEntity[]>([]);
+  const originDeptTree = ref<API.DeptInfo[]>([]);
   const expandedKeys = ref<number[]>([]);
   const autoExpandParent = ref(true);
   const spinning = ref(true);
@@ -21,7 +21,7 @@
     ) as unknown as DataNode[];
   });
 
-  const filterDeptByKeyword = (treeData: API.DeptEntity[], keyword = '') => {
+  const filterDeptByKeyword = (treeData: API.DeptInfo[], keyword = '') => {
     return treeData.filter((item) => {
       if (item.children?.length) {
         item.children = filterDeptByKeyword(item.children, keyword);
@@ -52,7 +52,7 @@
   };
 
   const getAllKeys = (treeData: any[], defaultKeys = []) => {
-    return treeData.reduce((prev, curr: API.DeptEntity) => {
+    return treeData.reduce((prev, curr: API.DeptInfo) => {
       prev.push(curr.id);
       if (curr.children?.length) {
         getAllKeys(curr.children, prev);

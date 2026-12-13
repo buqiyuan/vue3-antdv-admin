@@ -14,7 +14,7 @@ export async function taskList(
   options?: RequestOptions,
 ) {
   return request<{
-    items?: API.TaskEntity[];
+    items?: API.TaskInfo[];
     meta?: {
       itemCount?: number;
       totalItems?: number;
@@ -50,7 +50,7 @@ export async function taskInfo(
   options?: RequestOptions,
 ) {
   const { id: param0, ...queryParams } = params;
-  return request<API.TaskEntity>(`/api/system/tasks/${param0}`, {
+  return request<API.TaskInfo>(`/api/system/tasks/${param0}`, {
     method: 'GET',
     params: { ...queryParams },
     ...(options || {}),
@@ -90,7 +90,7 @@ export async function taskDelete(
   });
 }
 
-/** 手动执行一次任务 PUT /system/tasks/${param0}/once */
+/** 手动执行一次任务 POST /system/tasks/${param0}/once */
 export async function taskOnce(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.TaskOnceParams,
@@ -98,13 +98,13 @@ export async function taskOnce(
 ) {
   const { id: param0, ...queryParams } = params;
   return request<any>(`/api/system/tasks/${param0}/once`, {
-    method: 'PUT',
+    method: 'POST',
     params: { ...queryParams },
     ...(options || {}),
   });
 }
 
-/** 启动任务 PUT /system/tasks/${param0}/start */
+/** 启动任务 POST /system/tasks/${param0}/start */
 export async function taskStart(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.TaskStartParams,
@@ -112,13 +112,13 @@ export async function taskStart(
 ) {
   const { id: param0, ...queryParams } = params;
   return request<any>(`/api/system/tasks/${param0}/start`, {
-    method: 'PUT',
+    method: 'POST',
     params: { ...queryParams },
     ...(options || {}),
   });
 }
 
-/** 停止任务 PUT /system/tasks/${param0}/stop */
+/** 停止任务 POST /system/tasks/${param0}/stop */
 export async function taskStop(
   // 叠加生成的Param类型 (非body参数swagger默认没有生成对象)
   params: API.TaskStopParams,
@@ -126,7 +126,7 @@ export async function taskStop(
 ) {
   const { id: param0, ...queryParams } = params;
   return request<any>(`/api/system/tasks/${param0}/stop`, {
-    method: 'PUT',
+    method: 'POST',
     params: { ...queryParams },
     ...(options || {}),
   });

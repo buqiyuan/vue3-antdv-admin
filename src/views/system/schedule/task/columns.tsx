@@ -1,7 +1,7 @@
 import { Badge, Tag } from 'ant-design-vue';
 import type { TableColumn } from '@/components/core/dynamic-table';
 
-export type TableListItem = API.TaskEntity;
+export type TableListItem = API.TaskInfo;
 export type TableColumnItem = TableColumn<TableListItem>;
 
 const getStatusColor = (status) => {

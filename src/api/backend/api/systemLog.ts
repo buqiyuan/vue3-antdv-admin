@@ -14,7 +14,7 @@ export async function logCaptchaList(
   options?: RequestOptions,
 ) {
   return request<{
-    items?: API.CaptchaLogEntity[];
+    items?: API.CaptchaLogInfo[];
     meta?: {
       itemCount?: number;
       totalItems?: number;
@@ -62,7 +62,7 @@ export async function logTaskList(
   options?: RequestOptions,
 ) {
   return request<{
-    items?: API.TaskLogEntity[];
+    items?: API.TaskLogInfo[];
     meta?: {
       itemCount?: number;
       totalItems?: number;

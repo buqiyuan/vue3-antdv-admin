@@ -19,7 +19,7 @@
     name: 'SystemScheduleTaskLog',
   });
 
-  type TableListItem = API.TaskLogEntity;
+  type TableListItem = API.TaskLogInfo;
 
   const [DynamicTable] = useTable();
 

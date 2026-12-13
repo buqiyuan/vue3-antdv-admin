@@ -2,7 +2,7 @@ import { Tag } from 'ant-design-vue';
 import type { TableColumn } from '@/components/core/dynamic-table';
 import { formatToDateTime } from '@/utils/dateUtil';
 
-export type TableListItem = API.RoleEntity;
+export type TableListItem = API.RoleItem;
 export type TableColumnItem = TableColumn<TableListItem>;
 
 export const baseColumns: TableColumnItem[] = [

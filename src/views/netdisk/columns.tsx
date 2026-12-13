@@ -9,7 +9,7 @@ import { formatToDateTime } from '@/utils/dateUtil';
 export type TableListItem = API.SFileInfo;
 export type TableColumnItem = TableColumn<TableListItem>;
 
-const formatSize = (size: string) => {
+const formatSize = (size?: number) => {
   if (size) {
     return formatSizeUnits(size);
   }
