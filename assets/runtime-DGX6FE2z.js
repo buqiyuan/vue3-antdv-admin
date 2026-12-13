@@ -1,0 +1,1 @@
+import{yt as e}from"./runtime-core.esm-bundler-XFvtJ1_i.js";var t=e(),n=e(),r;function i(e){r=e}function a(e,i){t.value=e,n.value=i,r?.(e,i)}var o=e(),s;function c(e){s=e}function l(){s?.()}var u=e(!0),d=new Set;function f(e){return d.add(e),()=>{d.delete(e)}}function p(){d.forEach(e=>e())}export{n as a,l as c,f as i,u as l,o as n,c as o,p as r,i as s,t,a as u};
